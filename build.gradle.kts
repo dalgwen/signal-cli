@@ -5,12 +5,12 @@ plugins {
     application
     eclipse
     `check-lib-versions`
-    id("org.graalvm.buildtools.native") version "1.1.12"
+    id("org.graalvm.buildtools.native") version "1.1.14"
 }
 
 allprojects {
     group = "org.asamk"
-    version = "0.14.8"
+    version = "0.14.9"
 }
 
 java {

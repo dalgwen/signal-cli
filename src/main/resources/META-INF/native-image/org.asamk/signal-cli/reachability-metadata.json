@@ -1416,6 +1416,9 @@
       ]
     },
     {
+      "type": "java.math.BigDecimal"
+    },
+    {
       "type": "java.math.BigInteger"
     },
     {
@@ -1772,6 +1775,9 @@
       "type": "kotlin.Any"
     },
     {
+      "type": "kotlin.Array"
+    },
+    {
       "type": "kotlin.Boolean"
     },
     {
@@ -1946,42 +1952,7 @@
     },
     {
       "type": "kotlin.reflect.jvm.internal.impl.resolve.scopes.DescriptorKindFilter",
-      "allPublicFields": true,
-      "fields": [
-        {
-          "name": "ALL"
-        },
-        {
-          "name": "CALLABLES"
-        },
-        {
-          "name": "CLASSIFIERS"
-        },
-        {
-          "name": "Companion"
-        },
-        {
-          "name": "FUNCTIONS"
-        },
-        {
-          "name": "NON_SINGLETON_CLASSIFIERS"
-        },
-        {
-          "name": "PACKAGES"
-        },
-        {
-          "name": "SINGLETON_CLASSIFIERS"
-        },
-        {
-          "name": "TYPE_ALIASES"
-        },
-        {
-          "name": "VALUES"
-        },
-        {
-          "name": "VARIABLES"
-        }
-      ]
+      "allPublicFields": true
     },
     {
       "type": "kotlinx.coroutines.AwaitAll"
@@ -2513,6 +2484,10 @@
       "type": "org.asamk.signal.commands.ListAccountsCommand$JsonAccount",
       "allDeclaredFields": true,
       "methods": [
+        {
+          "name": "aci",
+          "parameterTypes": []
+        },
         {
           "name": "number",
           "parameterTypes": []
@@ -3238,6 +3213,9 @@
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
       "allDeclaredConstructors": true
+    },
+    {
+      "type": "org.asamk.signal.json.JsonGroupCallUpdate"
     },
     {
       "type": "org.asamk.signal.json.JsonGroupInfo",
@@ -5116,6 +5094,15 @@
       ]
     },
     {
+      "type": "org.bouncycastle.jcajce.provider.asymmetric.XMSS$Mappings",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "org.bouncycastle.jcajce.provider.asymmetric.edec.SignatureSpi$Ed25519",
       "methods": [
         {
@@ -6191,6 +6178,22 @@
       ]
     },
     {
+      "type": "org.signal.libsignal.internal.LinkedDeviceInternal_ReturnConverter",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "fromNative",
+          "parameterTypes": [
+            "java.lang.Object",
+            "java.lang.Object",
+            "java.lang.Object",
+            "java.lang.Object",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
       "type": "org.signal.libsignal.internal.NativeHandleGuard$SimpleOwner",
       "jniAccessible": true,
       "fields": [
@@ -6231,6 +6234,18 @@
             "byte[]",
             "byte[]"
           ]
+        }
+      ]
+    },
+    {
+      "type": "org.signal.libsignal.net.ChallengeOption",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "CAPTCHA"
+        },
+        {
+          "name": "PUSH_CHALLENGE"
         }
       ]
     },
@@ -6358,7 +6373,74 @@
       ]
     },
     {
+      "type": "org.signal.libsignal.net.DeviceIdNotFoundException",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.signal.libsignal.net.MismatchedDeviceException",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String",
+            "org.signal.libsignal.net.MismatchedDeviceException$Entry[]"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.signal.libsignal.net.MismatchedDeviceException$Entry",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "byte[]",
+            "int[]",
+            "int[]",
+            "int[]"
+          ]
+        }
+      ]
+    },
+    {
       "type": "org.signal.libsignal.net.NetworkException",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.signal.libsignal.net.RateLimitChallengeException",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.String",
+            "org.signal.libsignal.net.ChallengeOption[]",
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.signal.libsignal.net.RequestUnauthorizedException",
       "jniAccessible": true,
       "methods": [
         {
@@ -6382,7 +6464,55 @@
       ]
     },
     {
+      "type": "org.signal.libsignal.net.ServerSideErrorException",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.signal.libsignal.net.ServiceIdNotFoundException",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.signal.libsignal.net.TimeoutException",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
       "type": "org.signal.libsignal.net.TransportFailureException",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.signal.libsignal.net.UnexpectedResponseException",
       "jniAccessible": true,
       "methods": [
         {
@@ -6403,6 +6533,18 @@
             "int",
             "java.lang.String",
             "java.lang.Object[]",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.signal.libsignal.net.UploadTooLargeException",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
             "java.lang.String"
           ]
         }
@@ -6490,6 +6632,13 @@
         {
           "name": "<init>",
           "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.signal.libsignal.protocol.SignalProtocolAddress",
             "java.lang.String"
           ]
         }
@@ -7018,6 +7167,9 @@
     {
       "type": "org.signal.libsignal.zkgroup.profiles.ExpiringProfileKeyCredential",
       "allDeclaredFields": true
+    },
+    {
+      "type": "org.signal.libsignal.zkgroup.profiles.ExpiringProfileKeyCredentialResponse"
     },
     {
       "type": "org.signal.libsignal.zkgroup.profiles.ProfileKey",
@@ -8156,6 +8308,13 @@
         {
           "name": "<init>",
           "parameterTypes": []
+        },
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "int",
+            "int"
+          ]
         }
       ]
     },
@@ -8299,6 +8458,12 @@
       "allDeclaredConstructors": true
     },
     {
+      "type": "org.whispersystems.signalservice.api.profiles.SignalServiceProfile$Companion"
+    },
+    {
+      "type": "org.whispersystems.signalservice.api.profiles.SignalServiceProfile$RequestType"
+    },
+    {
       "type": "org.whispersystems.signalservice.api.profiles.SignalServiceProfileWrite",
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
@@ -8306,7 +8471,13 @@
     },
     {
       "type": "org.whispersystems.signalservice.api.provisioning.ProvisioningMessage",
-      "allDeclaredFields": true
+      "allDeclaredFields": true,
+      "methods": [
+        {
+          "name": "getBody",
+          "parameterTypes": []
+        }
+      ]
     },
     {
       "type": "org.whispersystems.signalservice.api.push.ServiceId",
@@ -8755,7 +8926,19 @@
       "allDeclaredConstructors": true
     },
     {
+      "type": "org.whispersystems.signalservice.internal.push.AuthCredentials$Companion"
+    },
+    {
       "type": "org.whispersystems.signalservice.internal.push.ByteArrayDeserializerBase64",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.whispersystems.signalservice.internal.push.ByteArraySerializerBase64NoPadding",
       "methods": [
         {
           "name": "<init>",
@@ -8770,6 +8953,13 @@
         {
           "name": "<init>",
           "parameterTypes": []
+        },
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.String"
+          ]
         }
       ]
     },
@@ -8932,6 +9122,14 @@
           "parameterTypes": []
         },
         {
+          "name": "<init>",
+          "parameterTypes": [
+            "long",
+            "org.signal.libsignal.protocol.kem.KEMPublicKey",
+            "byte[]"
+          ]
+        },
+        {
           "name": "getKeyId",
           "parameterTypes": []
         },
@@ -9016,6 +9214,9 @@
       "allDeclaredFields": true,
       "allDeclaredMethods": true,
       "allDeclaredConstructors": true
+    },
+    {
+      "type": "org.whispersystems.signalservice.internal.push.MismatchedDevices$Companion"
     },
     {
       "type": "org.whispersystems.signalservice.internal.push.OneTimePreKeyCounts",
@@ -9411,6 +9612,61 @@
     {
       "type": "org.whispersystems.signalservice.internal.push.StaleDevices",
       "allDeclaredFields": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.whispersystems.signalservice.internal.push.StickerUploadAttributes",
+      "fields": [
+        {
+          "name": "acl"
+        },
+        {
+          "name": "algorithm"
+        },
+        {
+          "name": "credential"
+        },
+        {
+          "name": "date"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "key"
+        },
+        {
+          "name": "policy"
+        },
+        {
+          "name": "signature"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.whispersystems.signalservice.internal.push.StickerUploadAttributesResponse",
+      "fields": [
+        {
+          "name": "manifest"
+        },
+        {
+          "name": "packId"
+        },
+        {
+          "name": "stickers"
+        }
+      ],
       "methods": [
         {
           "name": "<init>",
