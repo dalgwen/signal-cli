@@ -9,6 +9,7 @@ import org.asamk.signal.commands.exceptions.UnexpectedErrorException;
 import org.asamk.signal.commands.exceptions.UserErrorException;
 import org.asamk.signal.manager.Manager;
 import org.asamk.signal.manager.api.AttachmentInvalidException;
+import org.asamk.signal.manager.api.GroupId;
 import org.asamk.signal.manager.api.GroupNotFoundException;
 import org.asamk.signal.manager.api.GroupSendingNotAllowedException;
 import org.asamk.signal.manager.api.InvalidStickerException;
@@ -82,6 +83,8 @@ public class SendCommand implements JsonRpcLocalCommand {
         subparser.addArgument("--quote-timestamp")
                 .type(long.class)
                 .help("Specify the timestamp of a previous message with the recipient or group to add a quote to the new message.");
+        subparser.addArgument("--quote-group-id")
+                .help("Specify the group ID of the original message for a private reply quote.");
         subparser.addArgument("--quote-author").help("Specify the number of the author of the original message.");
         subparser.addArgument("--quote-message").help("Specify the message of the original message.");
         subparser.addArgument("--quote-mention")
@@ -216,6 +219,7 @@ public class SendCommand implements JsonRpcLocalCommand {
 
         final var textStyleStrings = ns.<String>getList("text-style");
         final var textStyles = textStyleStrings == null ? List.<TextStyle>of() : parseTextStyles(textStyleStrings);
+        checkRangesInMessageText(messageText, mentions, textStyles);
 
         final Message.Quote quote;
         final var quoteTimestamp = ns.getLong("quote-timestamp");
@@ -237,12 +241,17 @@ public class SendCommand implements JsonRpcLocalCommand {
             final var quoteAttachments = quoteAttachmentStrings == null
                     ? List.<Message.Quote.Attachment>of()
                     : parseQuoteAttachments(quoteAttachmentStrings);
+            final var quoteGroupIdString = ns.getString("quote-group-id");
+            final var quoteGroupId = quoteGroupIdString == null
+                    ? Optional.<GroupId>empty()
+                    : Optional.of(CommandUtil.getGroupId(quoteGroupIdString));
             quote = new Message.Quote(quoteTimestamp,
                     CommandUtil.getSingleRecipientIdentifier(quoteAuthor, selfNumber),
                     quoteMessage == null ? "" : quoteMessage,
                     quoteMentions,
                     quoteTextStyles,
-                    quoteAttachments);
+                    quoteAttachments,
+                    quoteGroupId);
         } else {
             quote = null;
         }
@@ -378,6 +387,40 @@ public class SendCommand implements JsonRpcLocalCommand {
         return Optional.of(timestamp);
     }
 
+    /**
+     * Signal clients drop a message with a body range that ends after its text, without any error for the sender.
+     * Like the clients, the length is counted in UTF-16 code units.
+     */
+    private static void checkRangesInMessageText(
+            final String messageText,
+            final List<Message.Mention> mentions,
+            final List<TextStyle> textStyles
+    ) throws UserErrorException {
+        final var length = messageText.length();
+        for (final var mention : mentions) {
+            if ((long) mention.start() + mention.length() > length) {
+                throw new UserErrorException("Mention "
+                        + mention.start()
+                        + ":"
+                        + mention.length()
+                        + " is outside of the message text (length "
+                        + length
+                        + ")");
+            }
+        }
+        for (final var textStyle : textStyles) {
+            if ((long) textStyle.start() + textStyle.length() > length) {
+                throw new UserErrorException("Text style "
+                        + textStyle.start()
+                        + ":"
+                        + textStyle.length()
+                        + " is outside of the message text (length "
+                        + length
+                        + ")");
+            }
+        }
+    }
+
     private List<Message.Mention> parseMentions(
             final String selfNumber,
             final List<String> mentionStrings
@@ -391,9 +434,15 @@ public class SendCommand implements JsonRpcLocalCommand {
                         + mention
                         + ") expected 'start:length:recipientNumber'");
             }
-            mentions.add(new Message.Mention(CommandUtil.getSingleRecipientIdentifier(matcher.group(3), selfNumber),
-                    Integer.parseInt(matcher.group(1)),
-                    Integer.parseInt(matcher.group(2))));
+            try {
+                mentions.add(new Message.Mention(CommandUtil.getSingleRecipientIdentifier(matcher.group(3), selfNumber),
+                        Integer.parseInt(matcher.group(1)),
+                        Integer.parseInt(matcher.group(2))));
+            } catch (NumberFormatException e) {
+                throw new UserErrorException("Invalid mention syntax ("
+                        + mention
+                        + ") expected 'start:length:recipientNumber' with 32-bit integer values", e);
+            }
         }
         return mentions;
     }
@@ -414,9 +463,15 @@ public class SendCommand implements JsonRpcLocalCommand {
             if (style == null) {
                 throw new UserErrorException("Invalid style: " + matcher.group(3));
             }
-            textStyles.add(new TextStyle(style,
-                    Integer.parseInt(matcher.group(1)),
-                    Integer.parseInt(matcher.group(2))));
+            try {
+                textStyles.add(new TextStyle(style,
+                        Integer.parseInt(matcher.group(1)),
+                        Integer.parseInt(matcher.group(2))));
+            } catch (NumberFormatException e) {
+                throw new UserErrorException("Invalid textStyle syntax ("
+                        + textStyle
+                        + ") expected 'start:length:STYLE' with 32-bit integer values", e);
+            }
         }
         return textStyles;
     }
@@ -429,7 +484,13 @@ public class SendCommand implements JsonRpcLocalCommand {
                     + stickerString
                     + ") expected 'stickerPackId:stickerId'");
         }
-        return new Message.Sticker(Hex.toByteArray(matcher.group(1)), Integer.parseInt(matcher.group(2)));
+        try {
+            return new Message.Sticker(Hex.toByteArray(matcher.group(1)), Integer.parseInt(matcher.group(2)));
+        } catch (NumberFormatException e) {
+            throw new UserErrorException("Invalid sticker syntax ("
+                    + stickerString
+                    + ") expected 'stickerPackId:stickerId' with a 32-bit integer stickerId", e);
+        }
     }
 
     private List<Message.Quote.Attachment> parseQuoteAttachments(

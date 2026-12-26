@@ -1468,6 +1468,13 @@ public class SignalAccount implements Closeable {
 
     public void setUsername(final String username) {
         this.username = username;
+        recipientStore.resolveSelfRecipientTrusted(getSelfRecipientAddress());
+        save();
+    }
+
+    public void setUsername(final String username, final Connection connection) throws SQLException {
+        this.username = username;
+        recipientStore.resolveSelfRecipientTrusted(connection, getSelfRecipientAddress());
         save();
     }
 
@@ -1552,7 +1559,9 @@ public class SignalAccount implements Closeable {
                         capabilities.getAttachmentBackfill(),
                         capabilities.getSpqr(),
                         capabilities.getUsernameChangeSyncMessage(),
-                        capabilities.getOptionalPhoneNumber()),
+                        capabilities.getOptionalPhoneNumber(),
+                        capabilities.getReplyPrivately(),
+                        capabilities.getAdminRemoveAndDelete()),
                 attributes.getName(),
                 includePniRegistrationId || getPni() != null ? attributes.getPniRegistrationId() : null,
                 recoveryPassword);

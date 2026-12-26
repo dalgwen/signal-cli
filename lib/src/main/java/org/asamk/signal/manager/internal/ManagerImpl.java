@@ -153,6 +153,7 @@ import java.util.stream.Stream;
 
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import okio.ByteString;
 import okio.Utf8;
 
 import static org.asamk.signal.manager.config.ServiceConfig.MAX_MESSAGE_SIZE_BYTES;
@@ -748,6 +749,9 @@ public class ManagerImpl implements Manager {
     ) throws IOException, NotAGroupMemberException, GroupNotFoundException, GroupSendingNotAllowedException {
         var results = new HashMap<RecipientIdentifier, List<SendMessageResult>>();
         final var timestamp = getNextMessageTimestamp();
+        if (Boolean.FALSE.equals(account.getConfigurationStore().getTypingIndicators())) {
+            return new SendMessageResults(timestamp, results);
+        }
         for (var recipient : recipients) {
             if (recipient instanceof RecipientIdentifier.Single single) {
                 final var message = new SignalServiceTypingMessage(action, timestamp, Optional.empty());
@@ -1017,7 +1021,8 @@ public class ManagerImpl implements Manager {
                     quotedAttachments,
                     resolveMentions(quote.mentions()),
                     SignalServiceDataMessage.Quote.Type.NORMAL,
-                    quote.textStyles().stream().map(TextStyle::toBodyRange).toList()));
+                    quote.textStyles().stream().map(TextStyle::toBodyRange).toList(),
+                    quote.groupId().map(groupId -> ByteString.of(groupId.serialize())).orElse(null)));
         }
         if (message.sticker().isPresent()) {
             final var sticker = message.sticker().get();
